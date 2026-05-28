@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA COMMUNITY | Building Future Innovation Together</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Cinematic Intro -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-bg"></div>
+        <div class="intro-content">
+            <h1 class="glow-text">NOVA COMMUNITY</h1>
+            <p class="subtitle">Building Future Innovation Together</p>
+            <button id="skip-intro" class="skip-btn">Skip Intro</button>
+        </div>
+    </div>
+
+    <!-- Featured Profiles Slides -->
+        <div id="community" class="profile-slides hidden">
+        <div class="slide-container" id="slide-container">
+            <!-- Slides will be injected by JS -->
+        </div>
+        <div class="slide-controls">
+            <button id="prev-slide">Prev</button>
+            <button id="next-slide">Next</button>
+            <button id="skip-slides">Enter Website</button>
+        </div>
+    </div>
+
+    <!-- Main Content (initially hidden) -->
+    <main id="main-content" class="hidden">
+        <div class="live-badge glass-card">
+            <span class="live-dot"></span>
+            LIVE COMMUNITY ENGAGEMENT
+        </div>
+
+        <!-- Desktop Navbar -->
+        <nav class="desktop-nav glass-card">
+            <div class="logo">NOVA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#surveys">Surveys</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#stats">Statistics</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg"></div>
+            <div id="hero-particles" class="particles"></div>
+            <div class="ambient-light" style="top: 20%; left: 10%;"></div>
+            <div class="ambient-light" style="bottom: 10%; right: 5%;"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">NOVA COMMUNITY</h1>
+                <p class="hero-subtitle">Empowering Innovation, Research, Sustainability, and Community Development.</p>
+                <div class="hero-btns">
+                    <button class="btn-primary">Explore Projects</button>
+                    <button class="btn-outline">Join Community</button>
+                </div>
+            </div>
+            <div class="scroll-indicator"></div>
+        </section>
+
+        <!-- Sections will be built in subsequent steps -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">About Nova</h2>
+                <div class="about-grid">
+                    <div class="glass-card about-item">
+                        <h3 class="electric-purple-text">Our Mission</h3>
+                        <p>To empower global innovation through collaborative research and sustainable technology development.</p>
+                    </div>
+                    <div class="glass-card about-item">
+                        <h3 class="electric-purple-text">Our Vision</h3>
+                        <p>A future where community-driven technology solves the world's most pressing sustainability challenges.</p>
+                    </div>
+                    <div class="glass-card about-item">
+                        <h3 class="electric-purple-text">Innovation Focus</h3>
+                        <p>Specializing in AI, Renewable Energy, and Smart Urban Systems for resilient communities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="section stats-section">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="500">0</h2>
+                    <p>Community Members</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="25">0</h2>
+                    <p>Active Projects</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="1500">0</h2>
+                    <p>Surveys Submitted</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="12">0</h2>
+                    <p>Countries Reached</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Survey Hub -->
+        <section id="surveys" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">Research & Surveys</h2>
+                <p class="section-subtitle center-text">Participate in our global research initiatives to shape the future of community development.</p>
+
+                <div class="survey-selection-grid">
+                    <div class="glass-card survey-card active" data-survey="electricity">
+                        <div class="survey-card-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Energy Access Survey</h3>
+                        <p>Community electricity access & sustainable energy needs research.</p>
+                        <button class="btn-primary open-survey-btn" data-survey="electricity">Start Survey</button>
+                    </div>
+                    <div class="glass-card survey-card disabled">
+                        <div class="survey-card-icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI Impact Study</h3>
+                        <p>Analyzing the role of automation in local economies (Coming Soon).</p>
+                        <button class="btn-outline">Locked</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Survey Modal Overlay -->
+        <div id="survey-modal" class="survey-modal hidden">
+            <div class="survey-container glass-card">
+                <button id="close-survey" class="close-survey"><i class="fas fa-times"></i></button>
+
+                <div class="survey-progress">
+                    <div class="progress-bar" id="survey-progress-bar"></div>
+                    <div class="progress-steps">
+                        <span class="step-dot active"></span>
+                        <span class="step-dot"></span>
+                        <span class="step-dot"></span>
+                        <span class="step-dot"></span>
+                    </div>
+                </div>
+
+                <form id="electricity-survey" class="survey-form">
+                    <!-- Step 1: Personal Info -->
+                    <div class="survey-step active" data-step="1">
+                        <h3>General Information</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="fullName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location (City/State)</label>
+                            <input type="text" name="location" placeholder="e.g. Lagos, Nigeria" required>
+                        </div>
+                        <div class="survey-nav">
+                            <button type="button" class="btn-primary next-step">Next Step <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Energy Usage -->
+                    <div class="survey-step" data-step="2">
+                        <h3>Current Energy Status</h3>
+                        <div class="form-group">
+                            <label>Main Source of Electricity</label>
+                            <select name="energySource" required>
+                                <option value="">Select option</option>
+                                <option value="grid">National Grid</option>
+                                <option value="generator">Petrol/Diesel Generator</option>
+                                <option value="solar">Solar Home System</option>
+                                <option value="none">No Access</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Daily Availability (Hours)</label>
+                            <input type="number" name="hours" placeholder="0-24" min="0" max="24">
+                        </div>
+                        <div class="survey-nav">
+                            <button type="button" class="btn-outline prev-step"><i class="fas fa-arrow-left"></i> Back</button>
+                            <button type="button" class="btn-primary next-step">Next Step <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Needs & Innovation -->
+                    <div class="survey-step" data-step="3">
+                        <h3>Future Needs</h3>
+                        <div class="form-group">
+                            <label>Most Needed Appliance Support</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="needs" value="lighting"> Lighting</label>
+                                <label><input type="checkbox" name="needs" value="cooling"> Cooling/Fans</label>
+                                <label><input type="checkbox" name="needs" value="refrigeration"> Refrigeration</label>
+                                <label><input type="checkbox" name="needs" value="charging"> Phone Charging</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Interested in Solar Micro-grid?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="interest" value="yes"> Yes, definitely</label>
+                                <label><input type="radio" name="interest" value="maybe"> Maybe, need more info</label>
+                            </div>
+                        </div>
+                        <div class="survey-nav">
+                            <button type="button" class="btn-outline prev-step"><i class="fas fa-arrow-left"></i> Back</button>
+                            <button type="button" class="btn-primary next-step">Final Review <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Submit -->
+                    <div class="survey-step" data-step="4">
+                        <h3>Submission</h3>
+                        <p>Thank you for contributing to the Nova Community research. Your data helps us advocate for better infrastructure.</p>
+                        <div class="form-group">
+                            <label>Additional Comments</label>
+                            <textarea name="comments" placeholder="Tell us more about your energy challenges..."></textarea>
+                        </div>
+                        <div class="survey-nav">
+                            <button type="button" class="btn-outline prev-step"><i class="fas fa-arrow-left"></i> Back</button>
+                            <button type="submit" class="btn-primary" id="submit-survey">Submit Response</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Success Screen -->
+                <div id="survey-success" class="survey-success hidden">
+                    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                    <h2>Response Recorded</h2>
+                    <p>Your contribution has been successfully uploaded to the Nova research database.</p>
+                    <button class="btn-primary" id="close-success">Return to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Hub -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">Projects Hub</h2>
+                <div class="filters">
+                    <select id="year-filter" class="glass-card">
+                        <option value="all">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                    <select id="category-filter" class="glass-card">
+                        <option value="all">All Categories</option>
+                        <option value="Energy">Renewable Energy</option>
+                        <option value="AI">AI & Smart Systems</option>
+                        <option value="Climate">Climate Innovation</option>
+                    </select>
+                </div>
+                <div id="projects-grid" class="projects-grid">
+                    <!-- Projects will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">Innovation Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item glass-card"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" alt="Lab"></div>
+                    <div class="gallery-item glass-card"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=2070&auto=format&fit=crop" alt="Solar"></div>
+                    <div class="gallery-item glass-card"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Tech"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">Our Journey</h2>
+                <div class="timeline-container">
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>2024</h3>
+                            <p>Foundation Stage: Launching the global innovation network.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>2025</h3>
+                            <p>Expansion & Research: Scaling smart community initiatives.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>2026</h3>
+                            <p>International Collaboration: Leading global sustainability summits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title glow-text">Voices of Innovation</h2>
+                <div class="testimonials-slider">
+                    <div class="testimonial-card glass-card">
+                        <div class="testimonial-quote">"Nova Community represents the perfect fusion of technology and social impact. The research opportunities here are world-class."</div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop" alt="Author">
+                            <div>
+                                <strong>Dr. James Chen</strong>
+                                <span>Chief Researcher, Global Tech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-wrapper glass-card">
+                    <div class="contact-info">
+                        <h2 class="glow-text">Get In Touch</h2>
+                        <p>Have questions about our initiatives or want to collaborate? Reach out to our global team.</p>
+                        <div class="contact-details">
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>innovate@nova-community.org</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Innovation Hub, Silicon Valley / Lagos / Tokyo</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-info">
+                    <h2 class="glow-text">NOVA COMMUNITY</h2>
+                    <p>Building the future of sustainable innovation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <!-- Social Icons -->
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Community. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Fixed Bottom Nav (Mobile) -->
+        <nav class="bottom-nav glass-card">
+            <a href="#home" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span class="label">Home</span>
+            </a>
+            <a href="#" class="nav-item" id="btn-open-menu">
+                <i class="fas fa-bars"></i>
+                <span class="label">Menu</span>
+            </a>
+            <a href="#" class="nav-item" id="btn-open-profiles">
+                <i class="fas fa-user-circle"></i>
+                <span class="label">Profiles</span>
+            </a>
+            <a href="https://wa.me/1234567890" target="_blank" class="nav-item whatsapp-link">
+                <i class="fab fa-whatsapp"></i>
+                <span class="label">WhatsApp</span>
+            </a>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="menu-drawer glass-card" id="menu-drawer">
+            <div class="drawer-header">
+                <span class="drawer-title">NOVA MENU</span>
+                <button class="close-btn" id="btn-close-menu"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-links">
+                <a href="#home" class="drawer-link">Home</a>
+                <a href="#about" class="drawer-link">About Nova</a>
+                <a href="#projects" class="drawer-link">Projects</a>
+                <a href="#surveys" class="drawer-link">Surveys</a>
+                <a href="#community" class="drawer-link">Community</a>
+                <a href="#stats" class="drawer-link">Statistics</a>
+                <a href="#gallery" class="drawer-link">Gallery</a>
+                <a href="#timeline" class="drawer-link">Timeline</a>
+                <a href="#contact" class="drawer-link">Contact</a>
+            </div>
+        </div>
+
+        <!-- Profile Drawer -->
+        <div class="profile-drawer glass-card" id="profile-drawer">
+            <div class="drawer-header">
+                <span class="drawer-title">COMMUNITY</span>
+                <button class="close-btn" id="btn-close-profiles"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="drawer-profiles-container" class="drawer-profiles-container">
+                <!-- Profiles injected by JS -->
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

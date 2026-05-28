@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #030303;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 280px;
+            background: rgba(7, 11, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-logo {
+            font-family: var(--font-futuristic);
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 50px;
+            display: block;
+        }
+        .sidebar-nav {
+            list-style: none;
+            flex-grow: 1;
+        }
+        .sidebar-nav li {
+            margin-bottom: 15px;
+        }
+        .sidebar-nav a {
+            color: var(--soft-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background: rgba(0, 245, 255, 0.1);
+            color: var(--neon-cyan);
+        }
+        .logout-btn {
+            color: #ff4d4d !important;
+            margin-top: auto;
+        }
+
+        .main-dash {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--midnight-black);
+            font-weight: bold;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+        }
+        .stat-card h4 {
+            color: var(--soft-gray);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-family: var(--font-futuristic);
+            color: var(--neon-cyan);
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        .data-table-container {
+            padding: 25px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            text-align: left;
+            color: var(--soft-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        td {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+        .chart-container {
+            padding: 25px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        if (sessionStorage.getItem('nova_admin_auth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <aside class="sidebar">
+        <span class="sidebar-logo">NOVA ADM</span>
+        <ul class="sidebar-nav">
+            <li><a href="#" class="active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#"><i class="fas fa-file-alt"></i> Survey Data</a></li>
+            <li><a href="#"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#" class="logout-btn" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-dash">
+        <header class="dash-header">
+            <h2 class="futuristic-text">Executive Dashboard</h2>
+            <div class="admin-profile">
+                <span>Sherifdeen Alimi</span>
+                <div class="admin-avatar">SA</div>
+            </div>
+        </header>
+
+        <div class="stats-cards">
+            <div class="stat-card glass-card">
+                <h4>Total Responses</h4>
+                <div class="value" id="stat-total">0</div>
+            </div>
+            <div class="stat-card glass-card">
+                <h4>Completion Rate</h4>
+                <div class="value">94%</div>
+            </div>
+            <div class="stat-card glass-card">
+                <h4>Active Markets</h4>
+                <div class="value">12</div>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <div class="data-table-container glass-card">
+                <h3 class="futuristic-text">Recent Submissions</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Energy Source</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="responses-table">
+                        <!-- Responses injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart-container glass-card">
+                <h3 class="futuristic-text">Sector Split</h3>
+                <canvas id="sectorChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('logout-link').addEventListener('click', () => {
+            sessionStorage.removeItem('nova_admin_auth');
+            window.location.href = 'login.html';
+        });
+
+        // Load data from LocalStorage
+        const responses = JSON.parse(localStorage.getItem('nova_survey_responses') || '[]');
+        document.getElementById('stat-total').innerText = responses.length;
+
+        const tableBody = document.getElementById('responses-table');
+        responses.reverse().slice(0, 10).forEach(r => {
+            const row = `
+                <tr>
+                    <td>${r.fullName}</td>
+                    <td>${r.location}</td>
+                    <td>${r.energySource}</td>
+                    <td>${r.timestamp.split(',')[0]}</td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+
+        // Chart Data
+        const sources = {
+            grid: responses.filter(r => r.energySource === 'grid').length,
+            generator: responses.filter(r => r.energySource === 'generator').length,
+            solar: responses.filter(r => r.energySource === 'solar').length,
+            none: responses.filter(r => r.energySource === 'none').length,
+        };
+
+        const ctx = document.getElementById('sectorChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Grid', 'Generator', 'Solar', 'None'],
+                datasets: [{
+                    data: [sources.grid, sources.generator, sources.solar, sources.none],
+                    backgroundColor: ['#00F5FF', '#7C4DFF', '#4DA3FF', '#333'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#B0B8C5' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
